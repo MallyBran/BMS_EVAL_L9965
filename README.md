@@ -23,7 +23,6 @@
 ### OPTIONAL
 
 - Ring topológia (redundantná komunikácia z oboch strán reťazca).
-- L9965P: nastavenie FENx (`master_fenx_cfg`), aktivácia pyropoistky simulovaná LED.
 
 ## Mally – port drivera, meranie a balancovanie
 
@@ -38,13 +37,12 @@
 
 - Modul `app_monitoring.c`: napätia 18 článkov a teploty z NTC v °C, periodické meranie z časovača.
 - Modul `app_balancing.c`: výber článkov podľa rozdielu napätí, start/stop balancovania.
+- Prerušenie balancovania pri prehriatí (NTC cooldown)
+- Meranie prúdu cez L9965C (`L9965C_adc_config`, `get_inst_curr_meas`, `get_CC_meas`)
 - **Výstup:** `app_data_t` naplnená reálnymi dátami.
 - **Overenie:** namerané hodnoty sedia s multimetrom, pri rozladenom článku sa balancovanie zapne len na ňom.
 
 ### OPTIONAL
-
-- Prerušenie balancovania pri prehriatí (NTC cooldown)
-- Meranie prúdu cez L9965C (`L9965C_adc_config`, `get_inst_curr_meas`, `get_CC_meas`)
 - SoC: Coulomb counting s počiatočným odhadom z napätia naprázdno (pri testoch na reálnych článkoch)
 - SoH: hrubý odhad
 
@@ -57,6 +55,8 @@
 - Diagnostika: open-wire, NTC, test pomocou `set_fault_injection`.
 - UART protokol (ST-LINK VCP): rámec so štart bajtom, typom správy, dĺžkou, dátami a CRC, periodické odosielanie z časovača.
 - Príkazy z PC: zmena prahov, reset alarmu, ručný start/stop balancovania.
+- Odosielanie cez UART pomocou DMA.
+- Udalostný log v RAM (kruhový buffer) vyčítateľný príkazom z PC.
 
 ### Strana PC
 
@@ -68,8 +68,6 @@
 
 ### OPTIONAL
 
-- Odosielanie cez UART pomocou DMA.
-- Udalostný log v RAM (kruhový buffer) vyčítateľný príkazom z PC.
 - Režim simulovaných dát na vývoj aplikácie bez hardvéru.
 - Testovacie skripty pre scenáre (odpojený vodič, zmena prahu, rozladený článok) a testovací report.
 - Tabuľka OCV → SoC z nameraných dát na reálnych článkoch.
